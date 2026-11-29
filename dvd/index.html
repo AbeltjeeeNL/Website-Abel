@@ -37,11 +37,13 @@
         let ready = false;
         let lastTime = null;
 
+        
         function randomColorFilter() {
             const hue = Math.floor(Math.random() * 360);
             return `invert(1) sepia(1) saturate(10000%) hue-rotate(${hue}deg)`;
         }
 
+        
         function spawnLogo(cx, cy, angle) {
             const el = document.createElement('img');
             el.src = SVG_SRC;
@@ -53,6 +55,7 @@
             el.style.filter = randomColorFilter();
             document.body.appendChild(el);
 
+            
             const x = Math.min(Math.max(0, cx - LOGO_WIDTH / 2), window.innerWidth - LOGO_WIDTH);
             const y = Math.min(Math.max(0, cy - logoHeight / 2), window.innerHeight - logoHeight);
 
@@ -74,6 +77,8 @@
                 lastTime = time;
             }
 
+
+            
             const dt = Math.min((time - lastTime) / 1000, 0.05);
             lastTime = time;
 
@@ -83,6 +88,7 @@
             for (const logo of logos) {
                 logo.x += logo.dx * dt;
                 logo.y += logo.dy * dt;
+
 
                 if (logo.x <= 0) {
                     logo.x = 0;
@@ -94,6 +100,7 @@
                     logo.el.style.filter = randomColorFilter();
                 }
 
+                
                 if (logo.y <= 0) {
                     logo.y = 0;
                     logo.dy = Math.abs(logo.dy);
@@ -110,11 +117,15 @@
             requestAnimationFrame(animate);
         }
 
+        
         window.addEventListener('click', (e) => {
             if (!ready) return;
             spawnLogo(e.clientX, e.clientY, randomAngle());
         });
 
+
+
+        
         const measure = document.createElement('img');
         measure.src = SVG_SRC;
         measure.className = 'logo';
