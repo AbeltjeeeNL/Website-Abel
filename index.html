@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>/home/abel</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍺</text></svg>">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: left;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .name {
+            font-size: 3rem;
+            font-weight: 600;
+            color: #58a6ff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(88, 166, 255, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7c3aed;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+
+        .link-item {
+            color: #c9d1d9;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+            position: relative;
+            border-left: 3px solid transparent;
+            padding-left: 15px;
+        }
+
+        .link-item::before {
+            content: '→ ';
+            color: #58a6ff;
+            opacity: 0;
+            transition: all 0.3s ease;
+            margin-right: 5px;
+        }
+
+        .link-item:hover {
+            color: #58a6ff;
+            border-left-color: #58a6ff;
+            padding-left: 20px;
+            text-shadow: 0 0 10px rgba(88, 166, 255, 0.3);
+        }
+
+        .link-item:hover::before {
+            opacity: 1;
+        }
+
+        .link-item[data-platform="blue"] {
+            color: #0088cc;
+        }
+
+        .link-item[data-platform="yellow"] {
+            color: #ffc400;
+        }
+
+        .link-item[data-platform="white"] {
+            color: #f0f6fc;
+        }
+        
+        .link-item[data-platform="red"] {
+            color: #ff0000;
+        }
+
+        .link-item[data-platform="pink"] {
+            color: #e4405f;
+        }
+
+        .link-item[data-platform="purple"] {
+            color: #ff0050;
+        }
+         
+        .link-item[data-platform="dark-blue"] {
+            color: #212B9B;
+        }
+
+        .link-item[data-platform="blue"]:hover,
+        .link-item[data-platform="yellow"]:hover,
+        .link-item[data-platform="red"]:hover,
+        .link-item[data-platform="pink"]:hover,
+        .link-item[data-platform="purple"]:hover,
+        .link-item[data-platform="white"]:hover,
+        .link-item[data-platform="dark-blue"]:hover {
+            border-left-color: currentColor;
+            text-shadow: 0 0 10px currentColor;
+        }
+
+        .footer {
+            margin-top: 40px;
+            border-top: 1px solid #21262d;
+            padding-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+ 
+        .footer-whoami {
+            font-size: 0.9rem;
+            color: #6e7681;
+        }
+ 
+        .footer-whoami .prompt {
+            color: #3fb950;
+            margin-bottom: 2px;
+        }
+ 
+        .footer-whoami .answer {
+            color: #c9d1d9;
+        }
+ 
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+        }
+ 
+        .footer-link {
+            font-size: 0.85rem;
+            color: #6e7681;
+            text-decoration: none;
+            padding: 5px 10px;
+            border: 1px solid #21262d;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+ 
+        .footer-link:hover {
+            color: #c9d1d9;
+            border-color: #444c56;
+            background-color: #161b22;
+        }
+ 
+ 
+ 
+        .footer-bottom {
+            font-size: 0.75rem;
+            color: #6e7681;
+            opacity: 0.5;
+        }
+
+        .cursor {
+            display: inline-block;
+            background-color: #58a6ff;
+            width: 3px;
+            height: 1.2em;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @media (max-width: 480px) {
+            .name {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 0 10px;
+            }
+            
+            .link-item {
+                font-size: 1rem;
+            }
+        }
+
+        .bracket-link {
+            color: #6e7681;
+        }
+
+        .bracket-link:before {
+            content: '[';
+            color: #6e7681;
+        }
+
+        .bracket-link:after {
+            content: ']';
+            color: #6e7681;
+        }
+
+        .bracket-link:hover {
+            color: #58a6ff;
+        }
+
+        .bracket-link:hover:before,
+        .bracket-link:hover:after {
+            color: #58a6ff;
+        }
+
+        .flag{display:flex;height:.7rem;width:6rem;margin:0 0 1.2rem;border-radius:2px;overflow:hidden}
+        .flag i{flex:1}
+        .flag i:nth-child(1){background:#ae1c28}
+        .flag i:nth-child(2){background:#ffc400}
+        .flag i:nth-child(3){background:#ae1c28}
+
+        .sound-toggle {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 100;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6e7681;
+            background-color: #0d1117;
+            border: 1px solid #21262d;
+            border-radius: 50%;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sound-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .sound-toggle .icon-on { display: none; }
+        .sound-toggle.on .icon-on { display: block; }
+        .sound-toggle.on .icon-off { display: none; }
+
+        .sound-toggle:hover {
+            color: #c9d1d9;
+            border-color: #444c56;
+            background-color: #161b22;
+        }
+
+        .sound-toggle.on {
+            color: #3fb950;
+            border-color: #3fb950;
+            box-shadow: 0 0 12px rgba(63, 185, 80, 0.4);
+        }
+
+        .sound-toggle:focus-visible {
+            outline: 2px solid #58a6ff;
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 480px) {
+            .sound-toggle {
+                right: 12px;
+                bottom: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="name">AbeltjeeeNL<span class="cursor"></span></h1>
+        <p class="subtitle">Een wijs man zei ooit: "Welkom op mijn website"</p>
+        
+        <div class="links">
+            <a href="info" class="link-item bracket-link" data-platform="red">Info</a>
+            <a href="links" class="link-item bracket-link" data-platform="blue">Links</a>
+            <a href="mailto:abel@abeltjeee.nl" class="link-item bracket-link" data-platform="white" target="_blank">Mail</a>
+            <a href="kyan" class="link-item bracket-link" data-platform="red">Kyan</a>
+            <a href="liam" class="link-item bracket-link" data-platform="pink">Liam</a>
+            <a href="specs" class="link-item bracket-link" data-platform="purple">Specs</a>
+            <a href="status" class="link-item bracket-link" data-platform="blue">Status</a>
+            <a href="maccie" class="link-item bracket-link" data-platform="yellow">Maccie</a>
+            <a href="gifs" class="link-item bracket-link" data-platform="purple">Gifs</a>
+            <a href="dvd" class="link-item bracket-link" data-platform="pink">DVD</a>
+        </div>
+        <footer class="footer">
+            <div class="footer-whoami">
+                <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+                <p class="prompt">$ whoami</p>
+                <p class="answer">Ik ben Abel (I am Abel)</p>
+                <p class="prompt">$ fastfetch</p>
+                <p class="answer">Specs zijn <a href="specs">hier</a> (Specs are <a href="specs">here</a>)</p>
+                <p class="prompt">$ cat ouwe-zooi.txt</p>
+                <p class="answer">Ouwe meuk is leuk (Old junk is fun)</p>
+                <p class="prompt">$ pwd</p>
+                <p class="answer">/home/abel</p>
+                
+            </div>
+ 
+            <div class="footer-links">
+                <a href="https://github.com/AbeltjeeeNL/Website-Abel" class="footer-link" target="_blank">Website (Github)</a>
+                <a href="https://ko-fi.com/abeltjeeenl" class="footer-link" target="_blank">Doneren (Donate)</a>
+                <a href="contact" class="footer-link" >Contact</a>
+            </div>
+
+            <p class="footer-bottom">[Website base made by Endadwagon]</p>
+            
+        </footer>
+    </div>
+
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Geluid aan of uit">
+        <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+    </button>
+    <audio id="geluid" src="geluid.mp3" loop preload="auto"></audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('.link-item');
+            
+            links.forEach((link, index) => {
+                link.style.opacity = '0';
+                link.style.transform = 'translateX(-20px)';
+                
+                setTimeout(() => {
+                    link.style.transition = 'all 0.5s ease';
+                    link.style.opacity = '1';
+                    link.style.transform = 'translateX(0)';
+                }, index * 100 + 500);
+            });
+ 
+            let typed = '';
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Backspace') {
+        typed = '';
+        return;
+    }
+
+    if (e.key.length === 1) {
+        typed += e.key.toLowerCase();
+
+        if (typed === 'cool') {
+            window.location.href = 'https://media.posterlounge.com/img/products/700000/696617/696617_poster.jpg';
+        }
+
+        if (typed.length > 3) {
+            typed = typed.slice(-3);
+        }
+    }
+});
+        });
+ 
+        document.querySelectorAll('.link-item').forEach(link => {
+            link.addEventListener('click', function() {
+                console.log(`> Navigating to ${this.textContent}...`);
+            });
+        });
+
+        (function () {
+            const btn = document.getElementById('soundToggle');
+            const audio = document.getElementById('geluid');
+
+            function setUI(on) {
+                btn.classList.toggle('on', on);
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            }
+
+            audio.addEventListener('playing', () => setUI(true));
+            audio.addEventListener('pause', () => setUI(false));
+            audio.addEventListener('error', () => {
+                setUI(false);
+                const e = audio.error;
+                console.error('geluid.mp3 kan niet laden. Code:', e && e.code, '| URL:', audio.currentSrc || audio.src);
+            });
+
+            btn.addEventListener('click', function () {
+                if (!audio.paused) {
+                    audio.pause();
+                    return;
+                }
+                audio.load();
+                const p = audio.play();
+                if (p !== undefined) {
+                    p.catch(err => {
+                        setUI(false);
+                        console.error('Afspelen mislukt:', err.name, err.message, '| URL:', audio.currentSrc || audio.src);
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
