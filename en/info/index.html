@@ -142,7 +142,7 @@ footer{padding:48px 0 64px;color:var(--muted);font-size:.85rem}
     mx=((e.clientX-r.left)/r.width-.5)*2;my=((e.clientY-r.top)/r.height-.5)*2;
   });
   var btn=document.getElementById('bass');
-  btn.addEventListener('click',function(){boost=!boost;btn.setAttribute('aria-pressed',boost);btn.textContent=boost?'Minder bas':'Meer bas';if(boost&&!audioOn)toggleSound();});
+  btn.addEventListener('click',function(){boost=!boost;btn.setAttribute('aria-pressed',boost);btn.textContent=boost?'Less bass':'More bass';if(boost&&!audioOn)toggleSound();});
   document.querySelectorAll('.back').forEach(function(b){b.addEventListener('click',function(){window.location.href='..';});});
 
   function resize(){
@@ -188,7 +188,7 @@ footer{padding:48px 0 64px;color:var(--muted);font-size:.85rem}
     if(!AC)return;
     if(!ctx)setupAudio();
     audioOn=!audioOn;
-    snd.setAttribute('aria-pressed',audioOn);snd.textContent=audioOn?'Geluid uit':'Geluid aan';
+    snd.setAttribute('aria-pressed',audioOn);snd.textContent=audioOn?'Sound off':'Sound on';
     if(audioOn){
       ctx.resume();
       var now=clock.getElapsedTime(),tp=(Math.ceil((now+.15)*1.6-.25)+.25)/1.6;
