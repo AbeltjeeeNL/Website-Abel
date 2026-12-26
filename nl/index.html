@@ -499,6 +499,45 @@ document.addEventListener('keydown', function(e) {
                 }
             });
         })();
+
+        
+        (function () {
+            const click1 = new Audio('click1.wav');
+            const click2 = new Audio('click2.wav');
+            click1.preload = 'auto';
+            click2.preload = 'auto';
+
+            function koppel(selector, geluid) {
+                document.querySelectorAll(selector).forEach(link => {
+                    link.addEventListener('click', function (e) {
+                        geluid.currentTime = 0;
+                        const p = geluid.play();
+                        if (p !== undefined) {
+                            p.catch(err => console.error('Klikgeluid mislukt:', err.message));
+                        }
+
+                        
+                        if (link.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+                            return;
+                        }
+
+                        
+                        e.preventDefault();
+                        setTimeout(() => { window.location.href = link.href; }, 250);
+                    });
+                });
+            }
+
+            koppel('.link-item', click1);
+            koppel('.footer-link', click2);
+            koppel('.translate-btn', click2);
+
+            
+            document.getElementById('soundToggle').addEventListener('click', () => {
+                click2.currentTime = 0;
+                click2.play().catch(err => console.error('Klikgeluid mislukt:', err.message));
+            });
+        })();
     </script>
 </body>
 </html>
